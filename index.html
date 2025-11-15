@@ -9,13 +9,17 @@
 	
 	<link rel="manifest" href="app.manifest" />
 	
-	<title>Ninja - Endless Runner Game</title>
+	<title>Mahsa Campus Runner</title>
 	
 	
    
 	<style type="text/css">
 		body { background-color: black; color: white; }
 		canvas { -ms-touch-action: none; }
+		a[href*="sourcecodester"] {
+    		display: none !important;
+    		pointer-events: none !important;
+		}
 	</style>
 
 
@@ -81,6 +85,11 @@
 		document.addEventListener("mozvisibilitychange", onVisibilityChanged, false);
 		document.addEventListener("webkitvisibilitychange", onVisibilityChanged, false);
 		document.addEventListener("msvisibilitychange", onVisibilityChanged, false);
+		document.addEventListener("touchstart", function () {
+    		var e = new KeyboardEvent("keydown", { keyCode: 32, which: 32 });
+    		window.dispatchEvent(e);
+		});
+		
     </script>
 </body> 
 </html> 
